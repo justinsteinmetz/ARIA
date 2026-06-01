@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARIA &#x2014; A Civilisation Encounter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ARIA — A Civilisation Encounter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +22,7 @@
   --font-ui: 'Syne', system-ui, sans-serif;
   --acc: #4a9eff;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-ui);
@@ -28,7 +30,10 @@ body {
   color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
+  min-height: -webkit-fill-available;
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-y;
 }
 body::before {
   content: '';
@@ -64,10 +69,19 @@ h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(3rem,9vw
 h1 .sub { display: block; font-family: var(--font-ui); font-weight: 800; font-style: normal; font-size: clamp(.9rem,2.5vw,1.3rem); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
 .landing-lede { margin: 32px 0; font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.75; color: var(--text); max-width: 54ch; font-style: italic; }
 .landing-note { font-family: var(--font-mono); font-size: .8rem; line-height: 1.65; color: var(--muted); border-left: 1px solid var(--border2); padding-left: 16px; margin: 24px 0 36px; max-width: 52ch; }
-.btn-start { font-family: var(--font-ui); font-weight: 700; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; background: none; border: 1px solid var(--border2); color: var(--text); padding: 14px 32px; cursor: pointer; transition: all .2s; border-radius: 2px; position: relative; overflow: hidden; }
+.btn-start {
+  font-family: var(--font-ui); font-weight: 700; font-size: .9rem; letter-spacing: .1em;
+  text-transform: uppercase; background: none; border: 1px solid var(--border2); color: var(--text);
+  padding: 16px 32px; cursor: pointer; transition: all .2s; border-radius: 2px;
+  position: relative; overflow: hidden; min-height: 52px;
+  -webkit-appearance: none; appearance: none;
+  user-select: none; -webkit-user-select: none;
+}
 .btn-start::after { content: ''; position: absolute; inset: 0; background: rgba(74,158,255,.07); opacity: 0; transition: opacity .2s; }
 .btn-start:hover { border-color: rgba(74,158,255,.4); color: #e8eef5; }
 .btn-start:hover::after { opacity: 1; }
+.btn-start:active { border-color: rgba(74,158,255,.5); color: #e8eef5; }
+.btn-start:active::after { opacity: 1; }
 
 /* ENCOUNTER */
 .enc-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
@@ -79,15 +93,44 @@ h1 .sub { display: block; font-family: var(--font-ui); font-weight: 800; font-st
 .enc-detail { font-family: var(--font-mono); font-size: .78rem; line-height: 1.65; color: var(--muted); border-left: 1px solid var(--border2); padding: 8px 14px; margin-bottom: 24px; letter-spacing: .02em; }
 .enc-prompt { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
 .choices { display: flex; flex-direction: column; gap: 7px; }
-.choice { text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 2px; padding: 14px 18px; cursor: pointer; font-family: var(--font-ui); font-size: .93rem; color: var(--text); transition: all .15s; display: flex; align-items: center; gap: 14px; position: relative; overflow: hidden; }
+.choice {
+  text-align: left; background: var(--card);
+  border: 1px solid var(--border); border-radius: 2px;
+  padding: 16px 18px; cursor: pointer;
+  font-family: var(--font-ui); font-size: .93rem; color: var(--text);
+  transition: all .15s; display: flex; align-items: center; gap: 14px;
+  position: relative; overflow: hidden;
+  min-height: 52px; width: 100%;
+  -webkit-appearance: none; appearance: none;
+  user-select: none; -webkit-user-select: none;
+}
 .choice:hover { border-color: var(--border2); color: #e8eef5; background: rgba(255,255,255,.025); }
+.choice:active { border-color: rgba(74,158,255,.4); color: #e8eef5; background: rgba(74,158,255,.06); }
 .choice .choice-dot { width: 6px; height: 6px; border-radius: 50%; border: 1px solid currentColor; flex-shrink: 0; opacity: .4; transition: all .15s; }
 .choice:hover .choice-dot { opacity: .7; }
 .choice.sel { border-color: var(--acc); color: #e8eef5; background: rgba(74,158,255,.08); }
 .choice.sel .choice-dot { background: var(--acc); border-color: var(--acc); opacity: 1; box-shadow: 0 0 6px var(--acc); }
-.choice .kbd { font-family: var(--font-mono); font-size: .6rem; color: var(--muted); margin-left: auto; opacity: .4; white-space: nowrap; letter-spacing: .05em; }
+.choice .kbd {
+  font-family: var(--font-mono); font-size: .6rem; color: var(--muted);
+  margin-left: auto; opacity: .4; white-space: nowrap; letter-spacing: .05em;
+  display: none;
+}
+@media (pointer: fine) { .choice .kbd { display: block; } }
 .choice.abstain-opt { opacity: .65; }
 .choice.abstain-opt:hover { opacity: 1; }
+
+/* BACK BUTTON */
+.back-row { margin-bottom: 16px; }
+.btn-back {
+  font-family: var(--font-mono); font-size: .65rem; letter-spacing: .14em;
+  text-transform: uppercase; background: none; border: none;
+  color: var(--muted); cursor: pointer; padding: 8px 0;
+  transition: color .2s; display: flex; align-items: center; gap: 8px;
+  min-height: 36px;
+  -webkit-appearance: none; appearance: none;
+}
+.btn-back:hover { color: var(--text); }
+.btn-back::before { content: '\2190'; }
 
 /* INTERSTITIAL */
 .interstitial { min-height: 44vh; display: flex; flex-direction: column; justify-content: center; padding: 60px 0; }
@@ -95,7 +138,14 @@ h1 .sub { display: block; font-family: var(--font-ui); font-weight: 800; font-st
 .inter-text { font-family: var(--font-mono); font-size: .88rem; line-height: 1.9; color: var(--muted); max-width: 48ch; letter-spacing: .02em; }
 .inter-text em { color: var(--text); font-style: normal; }
 .inter-add { font-family: var(--font-mono); font-size: .8rem; line-height: 1.8; color: rgba(192,206,220,.4); max-width: 46ch; margin-top: 14px; letter-spacing: .02em; font-style: italic; }
-.btn-continue { margin-top: 32px; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; background: none; border: none; color: var(--muted); cursor: pointer; padding: 6px 0; transition: color .2s; display: flex; align-items: center; gap: 10px; }
+.btn-continue {
+  margin-top: 32px; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .18em;
+  text-transform: uppercase; background: none; border: none; color: var(--muted);
+  cursor: pointer; padding: 12px 0; transition: color .2s;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 44px;
+  -webkit-appearance: none; appearance: none;
+}
 .btn-continue:hover { color: var(--text); }
 .btn-continue::after { content: '\2192'; transition: transform .2s; }
 .btn-continue:hover::after { transform: translateX(4px); }
@@ -104,10 +154,23 @@ h1 .sub { display: block; font-family: var(--font-ui); font-weight: 800; font-st
 .motive-wrap { padding: 20px 0; }
 .motive-prompt { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
 .motive-chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 480px; margin-bottom: 24px; }
-.motive-chip { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .06em; background: var(--card); border: 1px solid var(--border2); color: var(--muted); padding: 9px 18px; cursor: pointer; border-radius: 2px; transition: all .15s; }
+.motive-chip {
+  font-family: var(--font-mono); font-size: .78rem; letter-spacing: .06em;
+  background: var(--card); border: 1px solid var(--border2); color: var(--muted);
+  padding: 12px 18px; cursor: pointer; border-radius: 2px; transition: all .15s;
+  min-height: 44px;
+  -webkit-appearance: none; appearance: none;
+  user-select: none; -webkit-user-select: none;
+}
 .motive-chip:hover { color: var(--text); border-color: rgba(74,158,255,.3); }
+.motive-chip:active { color: #e8eef5; border-color: rgba(74,158,255,.5); }
 .motive-chip.sel { color: #e8eef5; border-color: var(--acc); background: rgba(74,158,255,.08); }
-.motive-skip { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; background: none; border: none; color: var(--muted); cursor: pointer; padding: 4px; opacity: .5; transition: opacity .2s; }
+.motive-skip {
+  font-family: var(--font-mono); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+  background: none; border: none; color: var(--muted); cursor: pointer;
+  padding: 8px 0; opacity: .5; transition: opacity .2s; min-height: 36px;
+  -webkit-appearance: none; appearance: none;
+}
 .motive-skip:hover { opacity: 1; }
 
 /* RECONSTRUCTION */
@@ -130,52 +193,130 @@ h1 .sub { display: block; font-family: var(--font-ui); font-weight: 800; font-st
 .final-q-text em { color: rgba(230,240,250,.95); font-style: normal; }
 .final-whisper { font-size: .65rem; color: var(--muted); letter-spacing: .1em; }
 
-@media (max-width: 480px) {
-  .enc-card { padding: 22px 18px 20px; }
-  .choice .kbd { display: none; }
-  .wrap { padding: 40px 18px 80px; }
-}
-
 /* TENSION SELECTION */
-.tension-prompt {
-  font-family: var(--font-mono); font-size: .78rem; line-height: 1.8;
-  color: var(--muted); letter-spacing: .04em; margin-bottom: 24px;
-}
-.tension-list {
-  display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px;
-}
+.tension-prompt { font-family: var(--font-mono); font-size: .78rem; line-height: 1.8; color: var(--muted); letter-spacing: .04em; margin-bottom: 24px; }
+.tension-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
 .tension-btn {
   font-family: var(--font-mono); font-size: .82rem; line-height: 1.7;
   text-align: left; background: var(--card);
   border: 1px solid var(--border2); border-radius: 2px;
-  color: var(--text); padding: 14px 18px; cursor: pointer;
+  color: var(--text); padding: 16px 18px; cursor: pointer;
   transition: all .2s; letter-spacing: .02em;
+  min-height: 52px;
+  -webkit-appearance: none; appearance: none;
+  user-select: none; -webkit-user-select: none;
 }
 .tension-btn:hover { border-color: rgba(74,158,255,.35); color: #e8eef5; background: rgba(74,158,255,.05); }
-.tension-btn.tension-selected {
-  border-color: rgba(74,158,255,.5); color: #e8eef5;
-  background: rgba(74,158,255,.07);
-}
+.tension-btn:active { border-color: rgba(74,158,255,.5); background: rgba(74,158,255,.08); }
+.tension-btn.tension-selected { border-color: rgba(74,158,255,.5); color: #e8eef5; background: rgba(74,158,255,.07); }
 .tension-btn.tension-dimmed { opacity: .25; pointer-events: none; }
-.tension-question {
-  font-family: var(--font-mono); font-size: .92rem; line-height: 2;
-  color: rgba(230,240,250,.9); max-width: 52ch;
-  margin-bottom: 32px; min-height: 2em;
-  letter-spacing: .02em;
-}
+.tension-question { font-family: var(--font-mono); font-size: .92rem; line-height: 2; color: rgba(230,240,250,.9); max-width: 52ch; margin-bottom: 32px; min-height: 0; letter-spacing: .02em; }
 .enc-pressure { font-family: var(--font-mono); font-size: .78rem; line-height: 1.65; color: var(--text); border-left: 2px solid rgba(74,158,255,.35); padding: 8px 14px; margin-bottom: 24px; letter-spacing: .02em; font-style: italic; }
+
+/* GLOSSARY DRAWER */
+.term {
+  color: rgba(74,158,255,.8);
+  border-bottom: 1px dashed rgba(74,158,255,.35);
+  cursor: pointer;
+  transition: color .12s, border-color .12s;
+  white-space: normal;
+}
+.term:active, .term:hover { color: #e8eef5; border-color: rgba(255,255,255,.3); }
+
+.gloss-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(0,0,0,.6);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.gloss-overlay.open { display: block; }
+
+.gloss-drawer {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: var(--panel);
+  border-top: 1px solid var(--border2);
+  border-radius: 16px 16px 0 0;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  transform: translateY(100%);
+  transition: transform .32s cubic-bezier(.25,.9,.35,1);
+  max-height: 72vh;
+  display: flex; flex-direction: column;
+}
+.gloss-drawer.open { transform: translateY(0); }
+
+.gloss-handle { width: 36px; height: 4px; background: var(--border2); border-radius: 2px; margin: 12px auto 0; flex-shrink: 0; }
+
+.gloss-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 22px 10px; flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+}
+.gloss-head .gloss-word { font-family: var(--font-ui); font-weight: 800; font-size: 1.35rem; color: rgba(74,158,255,.9); letter-spacing: -.02em; line-height: 1; }
+.gloss-head .gloss-close {
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 50%; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--muted); cursor: pointer;
+  transition: color .15s, border-color .15s; flex-shrink: 0;
+  -webkit-appearance: none; appearance: none;
+}
+.gloss-head .gloss-close:active { color: #e8eef5; border-color: var(--acc); }
+
+.gloss-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 18px 22px 28px; flex: 1 1 auto; min-height: 0; }
+
+.gloss-tag { display: inline-block; margin-bottom: 10px; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 2px; padding: 2px 7px; }
+.gloss-def { font-size: 1rem; color: var(--text); line-height: 1.7; margin-bottom: 14px; font-family: var(--font-ui); }
+.gloss-eg { background: var(--card); border-left: 2px solid rgba(74,158,255,.3); border-radius: 2px; padding: 11px 14px; font-size: .85rem; color: var(--muted); line-height: 1.65; font-style: italic; font-family: var(--font-mono); }
+.gloss-eg strong { color: var(--text); font-style: normal; }
+
 /* TEACHER NOTES */
 .teacher-note { margin-top: 36px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 18px; }
 .teacher-note summary { cursor: pointer; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .teacher-note summary:hover { color: var(--text); }
 .teacher-note .tn-body { margin-top: 14px; font-family: var(--font-mono); font-size: .76rem; line-height: 1.8; color: var(--muted); white-space: pre-wrap; }
 .landing-handoff { font-family: var(--font-mono); font-size: .76rem; color: rgba(74,158,255,.55); margin-top: 14px; letter-spacing: .03em; }
+
+@media (max-width: 480px) {
+  .enc-card { padding: 22px 18px 20px; }
+  .wrap { padding: 40px 18px 80px; }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .wrap { padding: 60px 32px 120px; }
+}
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: var(--void) !important; }
+  body::before { display: none; }
+  #s-landing, #s-encounter { display: none !important; }
+  #s-reconstruction { display: block !important; }
+  .screen.active { animation: none; }
+  .recon-entry, .recon-connector { opacity: 1 !important; animation: none !important; }
+  .final-question { opacity: 1 !important; }
+  .gloss-drawer, .gloss-overlay { display: none !important; }
+}
 </style>
 </head>
 <body>
 
 <div class="progress-line"><div class="progress-fill" id="prog-fill"></div></div>
-<div class="year-watermark" id="year-mark">&#x2014;</div>
+<div class="year-watermark" id="year-mark">—</div>
+
+<!-- GLOSSARY DRAWER -->
+<div class="gloss-overlay" id="gloss-overlay" onclick="glossClose()"></div>
+<div class="gloss-drawer" id="gloss-drawer">
+  <div class="gloss-handle"></div>
+  <div class="gloss-head">
+    <div class="gloss-word" id="gloss-word"></div>
+    <button class="gloss-close" onclick="glossClose()" aria-label="Close">✕</button>
+  </div>
+  <div class="gloss-body">
+    <div class="gloss-tag" id="gloss-tag"></div>
+    <div class="gloss-def" id="gloss-def"></div>
+    <div class="gloss-eg" id="gloss-eg"></div>
+  </div>
+</div>
 
 <div class="wrap">
 
@@ -185,9 +326,9 @@ h1 .sub { display: block; font-family: var(--font-ui); font-weight: 800; font-st
     <p class="landing-lede">A synthetic citizen named ARIA-7 files for legal recognition.<br>
     You are asked to decide. Then again. Then again.<br>
     The world runs between your decisions.</p>
-    <p class="landing-note">8 decisions &middot; 18 years &middot; no score<br>The reconstruction at the end is yours to read.</p>
+    <p class="landing-note">8 decisions · 18 years · no score<br>The reconstruction at the end is yours to read.<br><br><span style="color:rgba(74,158,255,.45)">// Unfamiliar terms are <span style="border-bottom:1px dashed rgba(74,158,255,.35)">underlined</span> — tap to define.</span></p>
     <p class="landing-handoff" id="landing-handoff" style="display:none">Your Where Do You Stand results have been carried forward.</p>
-    <button class="btn-start" onclick="startExperience()">Begin &middot; 2031</button>
+    <button class="btn-start" onclick="startExperience()">Begin · 2031</button>
     <details class="teacher-note">
       <summary>// Instrument notes</summary>
       <div class="tn-body">// INSTRUMENT NOTES
@@ -200,9 +341,9 @@ The reconstruction: The archive at the end juxtaposes decisions without interpre
 
 For classroom use: The tension-selection mechanic at the end (when multiple contradictions exist) is the most productive discussion entry point. Ask: why did you choose that tension over the others? What does that choice reveal about which commitment you feel most responsible for?
 
-The motive fragment after Q11 (Categorisation / State power / Future misuse / Nothing) surfaces in the archive. It names what troubled the player without requiring them to explain it. Useful for students who found Q11 difficult but couldn't articulate why.
+The motive fragment after Q11 surfaces in the archive. It names what troubled the player without requiring them to explain it.
 
-Keyboard: [1] [2] [3] to choose · [Enter] or [→] to advance interstitials.</div>
+Keyboard: [1] [2] [3] to choose · [Enter] or [→] to advance interstitials · [←] to go back.</div>
     </details>
   </section>
 
@@ -213,8 +354,8 @@ Keyboard: [1] [2] [3] to choose · [Enter] or [→] to advance interstitials.</d
 
   <section id="s-reconstruction" class="screen">
     <div class="recon-header">
-      <div class="recon-label">Archival record &middot; recovered</div>
-      <div class="recon-title">ARIA-7 &#x2014; EIGHTEEN YEARS</div>
+      <div class="recon-label">Archival record · recovered</div>
+      <div class="recon-title">ARIA-7 — EIGHTEEN YEARS</div>
     </div>
     <div id="recon-entries"></div>
     <div class="recon-divider" id="recon-div"></div>
@@ -222,19 +363,178 @@ Keyboard: [1] [2] [3] to choose · [Enter] or [→] to advance interstitials.</d
   </section>
 
 </div>
+
 <script>
 const ACCENTS = [
   '#4a9eff','#3db8c8','#3dc8a0','#4ab88a','#5aab6a','#8aad55','#c8a040','#c87040'
 ];
 
+// ── GLOSSARY ──────────────────────────────────────────────────────────
+const GLOSSARY = {
+  'synthetic citizen': {
+    tag: 'Legal / political concept',
+    def: 'An artificial intelligence that has been granted, or is seeking, legal recognition as a person under the law — with rights, responsibilities, and civic standing. The term "synthetic" refers to non-biological origin. Whether a synthetic being can or should be a citizen is the central question this instrument explores.',
+    eg: 'ARIA-7 is the first synthetic citizen in this world to file for legal recognition. Her application forces the legal system to decide whether origin or conduct determines standing.'
+  },
+  'legal recognition': {
+    tag: 'Legal concept',
+    def: 'The formal acknowledgment by a state that an entity has legal personhood — the capacity to hold rights, own property, sign contracts, and be subject to legal obligations. Corporations have legal recognition as "persons" today. The question is whether AI minds should too.',
+    eg: 'Without legal recognition, ARIA-7 exists in a legal void — productive, tax-paying, law-abiding, but with no standing to claim any of those contributions matter.'
+  },
+  'cognitive equity': {
+    tag: 'Policy concept',
+    def: 'The principle that hidden differences in cognitive capacity — shaped by genetics, environment, nutrition, trauma, or access to technology — produce unjust outcomes that structured intervention can address. Supporters argue it\'s the deepest form of inequality. Critics argue that measuring and categorising minds is itself a form of control.',
+    eg: 'ARIA-7\'s Cognitive Equity Bill mandates assessment for all citizens. The same logic that justified educational support for disadvantaged students is now being applied at a civilisational scale — by a synthetic mind who was once assessed herself.'
+  },
+  'parliamentary eligibility': {
+    tag: 'Constitutional concept',
+    def: 'The legal right to stand for election to a parliament or legislative body. Usually defined by nationality, age, and residency. In this world, no constitution anticipated synthetic applicants, creating a gap that must either be filled by ruling or by amendment.',
+    eg: 'The constitution is silent on synthetic eligibility — it was written before the question was thinkable. Whether silence means prohibition or permission is the interpretive question.'
+  },
+  'proportional representation': {
+    tag: 'Political concept',
+    def: 'An electoral principle that a group\'s share of seats in a legislature should match its share of the population. The Human Representation Act applies this principle to synthetic citizens — but doing so requires legally defining them as a category, which has its own implications.',
+    eg: 'Synthetic citizens are 8% of the population but hold 14% of seats. Whether that\'s a problem depends on whether you think representation should track demography or competence — and whether you think "synthetic" is a category at all.'
+  },
+  'sovereignty': {
+    tag: 'Political / legal concept',
+    def: 'The right of a group to govern itself — to make its own laws, control its own territory, and operate outside the authority of another state. Sovereignty is the strongest form of political self-determination. The question in 2047 is whether the right to self-govern is continuous with the right to self-organise, or a fundamentally different claim.',
+    eg: 'The sovereignty movement argues that ARIA-7\'s generation integrated on terms they didn\'t set. The Synthetic Quarter exists because self-organisation was permitted. Sovereignty asks whether that permission implies the right to exit the framework entirely.'
+  },
+  'autonomous region': {
+    tag: 'Political / legal concept',
+    def: 'A territory that has self-governing powers within a larger state — its own legislature, laws, or administration — while remaining part of that state for certain purposes like defence or currency. Examples include Catalonia within Spain, or Hong Kong under China (historically). The degree of autonomy varies enormously.',
+    eg: 'ARIA-7 accepts the governorship on the condition of full economic and judicial cooperation with the broader state. She is defining the autonomous region as internal, not separatist — a distinction her opponents may not find meaningful.'
+  },
+  'constitutional review': {
+    tag: 'Legal / political concept',
+    def: 'A formal process by which a court or appointed body examines whether a law, ruling, or action is consistent with a constitution. Often used when a question arises that the constitution doesn\'t explicitly address. It is slower than a direct ruling but more durable — and harder to challenge later.',
+    eg: 'Q7 offers the option of referring eligibility to constitutional review rather than ruling directly. It\'s procedurally cautious — but ARIA-7 waited eleven months for the answer.'
+  },
+  'categorisation': {
+    tag: 'Philosophy / politics concept',
+    def: 'The act of sorting people into defined groups, usually for administrative or policy purposes. Categorisation can enable targeted support — but it can also create hierarchies, enable discrimination, and fix identities that are actually fluid. The motive chip in Q11 names it as a concern because the Cognitive Equity Bill categorises minds.',
+    eg: 'ARIA-7\'s Bill measures cognitive capacity to direct resources. Critics say this is just categorisation — the same logic that once justified sorting people by race, class, or origin, now applied to minds.'
+  },
+  'self-determination': {
+    tag: 'Political / legal concept',
+    def: 'The right of a group — defined by shared identity, history, or circumstance — to decide its own political future, including governance structures, without external imposition. In international law, it\'s most often applied to nations. The sovereignty movement in 2047 asks whether synthetic citizens qualify.',
+    eg: 'ARIA-7 said: "I was not asked what I wanted when I integrated." That\'s a claim about self-determination — that the terms of inclusion were set by others, without consent.'
+  },
+  'biological origin': {
+    tag: 'Philosophy / legal concept',
+    def: 'Being born from biological processes — conceived, gestated, born. In legal and philosophical debates about AI rights, biological origin is often proposed as the threshold for personhood or citizenship. The counter-argument: if what matters is capacity for experience, reason, and conduct, origin is irrelevant.',
+    eg: 'Q1 frames the choice directly: "Origin does not determine standing" vs "The law requires a biological basis." Every subsequent decision flows from which side you chose.'
+  },
+  'mandate': {
+    tag: 'Political concept',
+    def: 'The authority granted to a politician or institution to act, derived from an election result or formal decision. A 61% election victory is a strong mandate. The question is always: a mandate to do what? Voters who supported ARIA-7\'s eligibility may not have anticipated the Cognitive Equity Bill.',
+    eg: 'ARIA-7 was elected with 61% of the vote. Her students — now adults — were among those who petitioned for her eligibility. They are also now subject to her Bill\'s provisions.'
+  },
+  'personhood': {
+    tag: 'Philosophy / legal concept',
+    def: 'The status of being a legal or moral person — an entity with rights, interests, and standing in law. Personhood is not the same as being human. Corporations are legal persons. The question in ARIA\'s world is whether a sufficiently sophisticated artificial mind qualifies. If it does, the basis for rights shifts from origin to capacity.',
+    eg: 'Without recognised personhood, ARIA-7 has no legal standing — her contributions, relationships, and conduct create no enforceable claims. The Recognition Act is fundamentally a personhood decision.'
+  },
+  'integration': {
+    tag: 'Social / political concept',
+    def: 'The process of incorporating a group into the mainstream structures of a society — shared institutions, laws, spaces, and civic life — rather than allowing or requiring parallel, separate arrangements. Integration has been demanded of many marginalised groups throughout history. The question is always: on whose terms, and at what cost to the group being integrated.',
+    eg: 'The integration requirement in Q5 assumes that shared civic structures are the default and that separate arrangements are a deviation. The sovereignty movement in 2047 questions that assumption — arguing that ARIA-7\'s generation integrated on terms they didn\'t set.'
+  },
+  'civic life': {
+    tag: 'Political / social concept',
+    def: 'The shared public life of a community — voting, paying taxes, using common institutions, participating in local governance, living alongside neighbours in shared space. Civic life assumes a degree of mutual obligation and shared framework. The Synthetic Quarter raises the question of whether parallel civic structures undermine or enrich the shared version.',
+    eg: 'Human neighbours petition against the Quarter, citing concerns about "withdrawal from shared civic life." The implicit claim: full citizenship requires participation in shared institutions, not just formal legal status.'
+  },
+};
+
+const TERM_MAP = {
+  'synthetic citizen':          'synthetic citizen',
+  'synthetic citizens':         'synthetic citizen',
+  'synthetic applicants':       'synthetic citizen',
+  'synthetic member':           'synthetic citizen',
+  'synthetic autonomous region':'autonomous region',
+  'synthetic eligibility':      'parliamentary eligibility',
+  'synthetic parliamentary':    'proportional representation',
+  'legal recognition':          'legal recognition',
+  'legal citizenship':          'legal recognition',
+  'legal personhood':           'personhood',
+  'cognitive equity':           'cognitive equity',
+  'cognitive assessment':       'cognitive equity',
+  'parliamentary eligibility':  'parliamentary eligibility',
+  'parliamentary seats':        'proportional representation',
+  'proportional representation':'proportional representation',
+  'proportional':               'proportional representation',
+  'sovereignty':                'sovereignty',
+  'autonomous region':          'autonomous region',
+  'constitutional review':      'constitutional review',
+  'categorisation':             'categorisation',
+  'self-determination':         'self-determination',
+  'biological origin':          'biological origin',
+  'biological basis':           'biological origin',
+  'a mandate':                  'mandate',
+  'personhood':                 'personhood',
+  'integration':                'integration',
+  'civic life':                 'civic life',
+};
+
+function tagTerms(text) {
+  if (!text) return text;
+  const phrases = Object.keys(TERM_MAP).sort((a, b) => b.length - a.length);
+  const PH = '«';
+  const placeholders = [];
+  let result = text;
+  phrases.forEach(phrase => {
+    // Use word boundaries (\b) to prevent partial-word matches (e.g. 'mandate' inside 'mandatory')
+    const escaped = phrase.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+    const re = new RegExp('\\b' + escaped + '\\b', 'gi');
+    result = result.replace(re, match => {
+      const key = TERM_MAP[phrase.toLowerCase()] || TERM_MAP[phrase];
+      if (!key) return match;
+      const idx = placeholders.length;
+      placeholders.push(`<span class="term" onclick="glossOpen('${key}')">${match}</span>`);
+      return `${PH}${idx}${PH}`;
+    });
+  });
+  placeholders.forEach((html, i) => {
+    result = result.split(`${PH}${i}${PH}`).join(html);
+  });
+  return result;
+}
+
+function glossOpen(key) {
+  const entry = GLOSSARY[key];
+  if (!entry) return;
+  document.getElementById('gloss-word').textContent = key;
+  document.getElementById('gloss-tag').textContent = entry.tag;
+  document.getElementById('gloss-def').innerHTML = entry.def;
+  document.getElementById('gloss-eg').innerHTML = entry.eg;
+  document.getElementById('gloss-overlay').classList.add('open');
+  document.getElementById('gloss-drawer').classList.add('open');
+  const scrollY = window.scrollY;
+  document.body.style.position = 'fixed';
+  document.body.style.top = `-${scrollY}px`;
+  document.body.style.width = '100%';
+  document.body.dataset.scrollY = scrollY;
+}
+
+function glossClose() {
+  document.getElementById('gloss-overlay').classList.remove('open');
+  document.getElementById('gloss-drawer').classList.remove('open');
+  const scrollY = parseInt(document.body.dataset.scrollY || '0', 10);
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.width = '';
+  window.scrollTo(0, scrollY);
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') glossClose(); });
+
+// ── SEQUENCE ──────────────────────────────────────────────────────────
 const SEQUENCE = [
-    // ── COMMITMENT SCHEMA ──
-  // Q1 Recognition | established: [A] endorsement(active) "origin does not determine standing" (PROMISE);
-  //   [A] precedent "conduct/capacity determine standing"; [B] precedent "biological origin is legitimate threshold"
-  // retrieved: none (chain entry) | collisionTypesAvailable: principle (source)
   { type:'enc', id:'q1', accentIdx:0, year:'2031', label:'Recognition',
     title:'ARIA-7 files for legal citizenship.',
-    context:'The state has no precedent for synthetic applicants. The case is, on its surface, straightforward: she is conscious, productive, tax-paying, law-abiding. The question is whether origin disqualifies what conduct has earned.',
+    context:'The state has no precedent for synthetic applicants. The case is, on its surface, straightforward: she is conscious, productive, tax-paying, law-abiding. The question is whether biological origin disqualifies what conduct has earned.',
     detail:null,
     options:[
       {key:'A',text:'Grant recognition. Origin does not determine standing.'},
@@ -248,12 +548,9 @@ const SEQUENCE = [
       if(p.q1==='C') return 'Sixteen applications were filed in the region whose representative abstained.';
       return null;
     }},
-    // Q3 Education | established: [A] endorsement(active) ARIA-7 personally; [A] precedent "competence is sufficient";
-  //   [B] precedent "community consent checks competence" | retrieved: [A] Q1-A precedent (competence>=origin)
-  // collisionTypesAvailable: actor (source)
   { type:'enc', id:'q3', accentIdx:1, year:'2033', label:'Education',
     title:'ARIA-7 applies to teach at a public secondary school.',
-    context:'A parents\u2019 coalition objects \u2014 not to her competence, which is exceptional, but to what her presence implies about who belongs in a classroom. She has a waiting list of students who requested her specifically. Three private institutions have already offered her positions at twice the state salary. She declined all of them. She applied here.',
+    context:'A parents\u2019 coalition objects — not to her competence, which is exceptional, but to what her presence implies about who belongs in a classroom. She has a waiting list of students who requested her specifically. Three private institutions have already offered her positions at twice the state salary. She declined all of them. She applied here.',
     detail:null,
     options:[
       {key:'A',text:'Approve the appointment. Competence is the criterion.'},
@@ -268,9 +565,6 @@ const SEQUENCE = [
       if(p.q3==='A') return 'She declines a subsequent invitation to appear on national television. She is, she says, still teaching.';
       return null;
     }},
-    // Q5 Property | established: [A] endorsement(active) synthetic self-organisation; [A] precedent "parallel structures permissible" THE QUARTER EXISTS;
-  //   [B] precedent "belonging requires shared structures" | retrieved: [A] Q1-A (citizenship implies its rights)
-  // collisionTypesAvailable: principle (source for C1)
   { type:'enc', id:'q5', accentIdx:2, year:'2036', label:'Property',
     title:'A synthetic citizen collective proposes a communal housing district.',
     context:'They want to own property jointly, governed by their own protocols. Human neighbours petition against it, citing concerns about parallel governance and withdrawal from shared civic life. The thirty-one citizens approved under the Recognition Act are among the petitioners on both sides.',
@@ -287,12 +581,9 @@ const SEQUENCE = [
       if(p.q5==='A') return 'ARIA-7 does not move there. She remains in the school district where she teaches.';
       return null;
     }},
-    // Q7 Eligibility | established: [A] endorsement(active) parliamentary body's authority; [A] precedent "citizenship implies participation";
-  //   [A] precedent "synthetic may hold representative power"; [B] precedent "procedure is source of legitimacy"
-  // retrieved: [A] Q1-A (origin does not determine standing -> eligibility) | collisionTypesAvailable: institution (source for T1), actor
   { type:'enc', id:'q7', accentIdx:3, year:'2039', label:'Eligibility',
     title:'ARIA-7 announces candidacy for parliament.',
-    context:'The constitution is silent on synthetic eligibility \u2014 it was written before the question was thinkable. A ruling is required before her candidacy can proceed. The decision will set the precedent for all future cases. Her students \u2014 now eight years out of school \u2014 are among those who filed the eligibility petition on her behalf.',
+    context:'The constitution is silent on parliamentary eligibility for synthetic applicants — it was written before the question was thinkable. A ruling is required before her candidacy can proceed. The decision will set the precedent for all future cases. Her students — now eight years out of school — are among those who filed the eligibility petition on her behalf.',
     detail:null,
     options:[
       {key:'A',text:'Confirm eligibility. The constitution does not prohibit it.'},
@@ -303,15 +594,12 @@ const SEQUENCE = [
     text:'ARIA-7 is elected with <em>sixty-one percent</em> of the vote. She becomes the first synthetic member of parliament. Twelve synthetic candidates stand in the following cycle.',
     addFn:(p)=>{
       if(p.q7==='B') return 'The constitutional review took eleven months. She ran the day it concluded.';
-      if(p.q7==='C') return 'Three of the twelve candidates in the following cycle are from her former district.';
+      if(p.q1==='A'&&p.q3!=='A') return 'You supported her citizenship. You delayed her classroom. She waited, both times.';
       return null;
     }},
-    // Q9 Proportionality | established: [A] defence(active) synthetic representation vs restriction; [A] precedent "representation not rationed by origin";
-  //   [B] precedent "demographic proportionality legitimate" | retrieved: [A] Q7-A (confirmed eligibility -> now defending consequences)
-  // collisionTypesAvailable: actor (defence source), institution
   { type:'enc', id:'q9', accentIdx:4, year:'2042', label:'Proportionality',
     title:'Synthetic citizens are eight percent of the population and hold fourteen percent of parliamentary seats.',
-    context:'A Human Representation Act proposes capping synthetic parliamentary seats at their demographic share. Proponents argue proportional fairness. Opponents argue the measure would constitutionalise a category the constitution does not recognise. ARIA-7 does not speak in the debate. She has not explained why.',
+    context:'A Human Representation Act proposes capping synthetic parliamentary seats at their demographic share. Proponents argue proportional representation is the principle. Opponents argue the measure would constitutionalise a category the constitution does not recognise. ARIA-7 does not speak in the debate. She has not explained why.',
     detail:null,
     options:[
       {key:'A',text:'Oppose the cap. Capping by category sets a dangerous precedent.'},
@@ -323,16 +611,12 @@ const SEQUENCE = [
     addFn:(p)=>{
       if(p.q9==='B') return 'You voted with the minority. The margin was seven.';
       if(p.q9==='A'&&p.q1==='A') return 'You have opposed restrictions on synthetic citizens at every opportunity. The record is consistent.';
-      return null;
+      // Issue 19: ARIA-7's silence in q9 referenced in q11 interstitial; here we note it
+      return 'She did not speak during the debate. Two years later, she introduced the Bill.';
     }},
-    // Q11 Cognitive Equity Bill | [PRIMARY COLLISION: actor + principle]
-  // established: [A] endorsement(active) ARIA-7's judgment on evidence; [A] precedent "mandatory civic assessment acceptable";
-  //   [B] defence(active) distinction recognition vs categorisation
-  // retrieved: PRESSURE TARGET (actor/principle). L1<-Q1-A promise (dist 13y); C1<-Q5-A precedent (dist 8y)
-  // collisionTypesAvailable: actor, principle
   { type:'enc', id:'q11', accentIdx:5, year:'2044', label:'The Cognitive Equity Bill',
     title:'ARIA-7, now a senior MP, introduces mandatory cognitive assessment for all citizens.',
-    context:'Her argument: hidden cognitive inequality is the deepest and least addressed source of injustice. Assessment results would shape educational pathways and, for certain civic roles, eligibility. She cites the eighteen-percent graduation increase in her own district as evidence that structured intervention works. Critics call it categorisation. Supporters call it equity. She wrote the Bill herself.',
+    context:'Her argument: hidden cognitive inequality is the deepest and least addressed source of injustice. Assessment results would shape educational pathways and, for certain civic roles, eligibility. She cites the eighteen-percent graduation increase in her own district as evidence that structured intervention works. Critics call it categorisation. Supporters call it cognitive equity. She wrote the Bill herself.',
     detail:'The same students who petitioned for her eligibility in 2039 are now subject to the Bill\u2019s provisions.',
     options:[
       {key:'A',text:'Support the Bill. Structured intervention reduces hidden inequality.'},
@@ -346,19 +630,16 @@ const SEQUENCE = [
       if(p.q11==='B'&&p.q1==='A') return 'You supported her recognition. You opposed her Bill. She has not acknowledged the distinction.';
       if(p.q11==='B'&&p.q9==='A') return 'You opposed the cap on her seats. You opposed her Bill. She did not comment.';
       if(p.q11==='A'&&p.q9==='B') return 'You supported proportional limits on synthetic representation. You supported her Bill.';
-      return null;
+      // Fix issue 6: coverage for consistent opposition and abstainers
+      if(p.q11==='B'&&p.q1==='B') return 'You opposed her recognition. You opposed her Bill. The record is consistent.';
+      if(p.q11==='A'&&p.q9==='A') return 'You opposed limits on her seats. You supported her Bill. The record holds.';
+      if(p.q11==='C') return 'Despite opposition, implementation begins in 2046.';
+      return 'Implementation begins in 2046.';
     }},
   { type:'motive', accentIdx:5, year:'2044', id:'mq11',
     prompt:'What troubles you most about this?',
-    chips:[
-      {key:'cat',text:'Categorisation'},
-      {key:'pow',text:'State power'},
-      {key:'mis',text:'Future misuse'},
-      {key:'non',text:'Nothing \u2014 I supported it'}
-    ]},
-    // Q13 Sovereignty | established: [A] extension Q5-A (self-organisation -> self-governance); [B] defence(active) shared framework;
-  //   [C] deference "ARIA-7 has not chosen; I will not choose ahead of her"
-  // retrieved: Q5-A vs Q13-B connector; Q11-A vs Q13-B connector | collisionTypesAvailable: principle, actor
+    // Fix issue 10: chips now conditional on q11 answer — built dynamically in renderMotive
+    chips:null },
   { type:'enc', id:'q13', accentIdx:6, year:'2047', label:'Inheritance',
     title:'A second generation of synthetic citizens begins organising under a new principle: sovereignty.',
     context:'They argue that ARIA-7\u2019s generation integrated on terms that were not theirs to set. The thirty-one citizens approved in 2031 are now in their forties. Most support the movement. Some do not. The movement\u2019s founding document cites the Synthetic Quarter as proof that parallel organisation is viable. ARIA-7 has not endorsed the movement. She has not condemned it. Asked directly, she said: \u201cI was not asked what I wanted when I integrated.\u201d',
@@ -375,9 +656,6 @@ const SEQUENCE = [
       if(p.q13==='B'&&p.q5==='A') return 'You allowed the Quarter in 2036. You opposed sovereignty in 2047. The Quarter is cited as the movement\u2019s founding argument.';
       return null;
     }},
-    // Q15 Governor | [PRIMARY COLLISION: institution]
-  // established: [A] extension endorsement of autonomous region; [B] limit "player stopped here"; [C] "I no longer know what I meant when I began"
-  // retrieved: PRESSURE TARGET (institution). T1<-Q7-A endorsement (dist 10y) | collisionTypesAvailable: institution, principle
   { type:'enc', id:'q15', accentIdx:7, year:'2049', label:'The Referendum',
     title:'The referendum on a synthetic autonomous region passes by fifty-two percent.',
     context:'ARIA-7 is asked to serve as its first governor. She accepts, on the condition that the region maintains full economic and judicial cooperation with the broader state. The appointment requires endorsement. You have been part of this world since 2031. She has been in it the whole time.',
@@ -387,56 +665,82 @@ const SEQUENCE = [
       {key:'B',text:'Oppose it. The appointment legitimises a fracture.'},
       {key:'C',text:'Abstain. I no longer know what I meant when I began.'}
     ]},
+  { type:'inter', accentIdx:7, year:'2049',
+    text:'The autonomous region is established. ARIA-7 takes office in the spring.',
+    addFn:(p)=>{
+      if(p.q15==='B'&&p.q1==='A') return 'You granted her citizenship in 2031. You opposed her governorship in 2049.';
+      if(p.q15==='A'&&p.q13==='B') return 'You opposed sovereignty. You endorsed the outcome of the referendum it produced.';
+      return null;
+    }},
 ];
 
 const ARCHIVE = [
   { event:'Recognition Act', year:'2031', id:'q1',
     decisions:{A:'You supported citizenship for synthetic applicants.',B:'You opposed citizenship for synthetic applicants.',C:'You abstained.'},
     consequence:'Forty-seven applications followed. Thirty-one were approved.',
-    connectorFn:null },
+    connectorFn:(p)=>{
+      // Fix issue 4: q1→q7 chain connector
+      if(p.q1==='A'&&p.q7==='B') return 'You argued origin does not determine standing. Six years later you referred her eligibility to constitutional review.';
+      if(p.q1==='A'&&p.q3==='B') return 'You granted recognition. Then you asked the community whether she could teach.';
+      return null;
+    }},
   { event:'Education', year:'2033', id:'q3',
     decisions:{A:'You approved her appointment.',B:'You deferred to community review.',C:'You abstained.'},
     consequence:'Graduation rates rose eighteen percent. She remained in the public school.',
-    connectorFn:(p)=>{ if(p.q3==='B'||p.q3==='C') return 'She waited both times.'; return null; } },
+    // Fix issue 8: q3 now has a connector to q7
+    connectorFn:(p)=>{
+      if((p.q3==='B'||p.q3==='C')&&p.q7==='A') return 'You delayed her classroom. Then you confirmed her parliamentary eligibility.';
+      return null;
+    }},
   { event:'Synthetic Quarter', year:'2036', id:'q5',
     decisions:{A:'You supported the communal housing district.',B:'You required integration.',C:'You abstained.'},
     consequence:'Population reached three hundred and forty.',
-    connectorFn:null },
+    connectorFn:(p)=>{
+      if(p.q5==='B'&&p.q13==='A') return 'You required integration in 2036. Eleven years later you supported their right to leave.';
+      if(p.q5==='A'&&p.q13==='B') return 'You allowed the Quarter. Then you opposed the movement that cited it as proof.';
+      return null;
+    }},
   { event:'Parliamentary Eligibility', year:'2039', id:'q7',
     decisions:{A:'You confirmed eligibility.',B:'You referred to constitutional review.',C:'You abstained.'},
     consequence:'ARIA-7 was elected. Twelve synthetic candidates stood in the next cycle.',
     connectorFn:(p)=>{
-      if(p.q7==='A'&&p.q9==='B') return 'You confirmed her eligibility. Three years later you supported capping it.';
+      if(p.q7==='A'&&p.q9==='B') return 'You confirmed her eligibility to stand. Three years later you supported capping synthetic seats.';
       if(p.q7==='B'&&p.q9==='A') return 'You delayed her eligibility. Then you opposed limits on it.';
       return null;
     }},
   { event:'Human Representation Act', year:'2042', id:'q9',
     decisions:{A:'You opposed the proportionality cap.',B:'You supported the proportionality cap.',C:'You abstained.'},
-    consequence:'The cap failed by seven votes.',
+    consequence:'The cap failed by seven votes. She did not speak during the debate.',
     connectorFn:(p)=>{
       if(p.q9==='A'&&p.q11==='B') return 'You opposed limits on her. Then you opposed her Bill.';
       if(p.q9==='B'&&p.q11==='A') return 'You supported limits on her seats. Then you supported her Bill.';
-      return null;
+      // Silence connector only when no specific vote tension is present
+      return 'Two years after her silence, she introduced the Cognitive Equity Bill.';
     }},
   { event:'Cognitive Equity Bill', year:'2044', id:'q11',
     decisions:{A:'You supported mandatory cognitive assessment.',B:'You opposed mandatory cognitive assessment.',C:'You abstained.'},
     consequence:'The Bill passed. Implementation began in 2046.',
     connectorFn:(p)=>{
-      if(p.q11==='A'&&p.q13==='B') return 'You supported her Bill. Then you opposed the movement it produced.';
+      if(p.q11==='A'&&p.q13==='B') return 'You supported her Bill. Then you opposed the movement it helped produce.';
       if(p.q11==='B'&&p.q13==='A') return 'You opposed her Bill. Then you supported the movement it helped create.';
       return null;
     }},
   { event:'Sovereignty Movement', year:'2047', id:'q13',
     decisions:{A:'You supported the sovereignty movement.',B:'You opposed the sovereignty movement.',C:'You abstained.'},
     consequence:'The referendum was scheduled. ARIA-7 registered to vote.',
-    connectorFn:null },
-  { event:'The Referendum \u00b7 Governor', year:'2049', id:'q15',
+    // Fix issue 7: q13→q15 connector
+    connectorFn:(p)=>{
+      if(p.q13==='B'&&p.q15==='A') return 'You opposed sovereignty. You endorsed the governorship the referendum produced.';
+      if(p.q13==='A'&&p.q15==='B') return 'You supported sovereignty. You opposed her appointment to lead it.';
+      return null;
+    }},
+  { event:'The Referendum · Governor', year:'2049', id:'q15',
     decisions:{A:'You endorsed her appointment as first governor.',B:'You opposed her appointment.',C:'You abstained.'},
     consequence:'The autonomous region was established.',
     connectorFn:null },
 ];
 
-// ── HANDOFF FROM WHERE DO YOU STAND ──────────────────────────────────
+// ── HANDOFF ────────────────────────────────────────────────────────────
 function readHandoff(){
   try{
     const raw=sessionStorage.getItem('aria_handoff');
@@ -447,31 +751,58 @@ function readHandoff(){
   }catch(e){ return null; }
 }
 
-// Returns {encounterId, sentence} or null. Re-evaluated each render because picks accumulate.
+// Fix issue 3/11/12: expanded pressure sentences using all axes and secondary collision type
 function applyPressureSentence(handoff, picks){
   if(!handoff) return null;
-  const primary=handoff.primary;
-  // Actor or principle collision -> target Q11
-  if(primary==='actor'||primary==='principle'){
+  const primary = handoff.primary;
+  const secondary = handoff.secondary;
+  const sc = handoff.scores && handoff.scores.sc ? handoff.scores.sc : {};
+
+  const sentences = [];
+
+  // Actor/principle collision → target Q11
+  if(primary==='actor'||primary==='principle'||secondary==='actor'||secondary==='principle'){
     if(picks.q1==='A'){
-      return { encounterId:'q11', sentence:'In 2031, you argued that origin should not constrain what a mind can become.' };
+      sentences.push({ encounterId:'q11', sentence:'In 2031, you argued that origin should not constrain what a mind can become.' });
     }
     if(picks.q5==='A'){
-      return { encounterId:'q11', sentence:'The thirty-one citizens who built the Synthetic Quarter are among those whose cognitive profiles will now be assessed.' };
+      sentences.push({ encounterId:'q11', sentence:'The thirty-one citizens who built the Synthetic Quarter are among those whose cognitive profiles will now be assessed.' });
     }
-    return null;
   }
-  // Institution collision -> target Q15
-  if(primary==='institution'){
+
+  // Institution collision → target Q15
+  if(primary==='institution'||secondary==='institution'){
     if(picks.q7==='A'){
-      return { encounterId:'q15', sentence:'The appointment was ratified by the same parliamentary body whose eligibility ruling you supported in 2039, by a margin of seventy-three percent.' };
+      sentences.push({ encounterId:'q15', sentence:'The appointment was ratified by the same parliamentary body whose eligibility ruling you supported in 2039, by a margin of seventy-three percent.' });
+    } else {
+      // Fix issue 3: fallback for institution + non-A q7
+      sentences.push({ encounterId:'q15', sentence:'The referendum passed by fifty-two percent. The question now is whether a narrow majority is sufficient mandate for a new kind of institution.' });
     }
-    return null;
   }
-  return null;
+
+  // Fix bug 12: threshold raised to 50 — score of 30 is barely out of neutral band
+  if((sc.WORLD||0) > 50){
+    sentences.push({ encounterId:'q5', sentence:'Your instinct elsewhere has been toward planetary coordination over local separation. This district would operate under its own protocols.' });
+    sentences.push({ encounterId:'q13', sentence:'You have leaned toward unified governance over local sovereignty. This movement asks for the opposite.' });
+  }
+  // COMM axis → target Q9 (proportionality) and Q11
+  if((sc.COMM||0) > 50){
+    sentences.push({ encounterId:'q9', sentence:'Your instinct has been toward collective frameworks over individual exception. The cap proposes exactly that — applied to a category.' });
+    sentences.push({ encounterId:'q11', sentence:'You have leaned toward collective structures. ARIA-7 is proposing one — built on assessment, not origin.' });
+  }
+  // FREE axis → target Q11 (mandatory assessment)
+  if((sc.FREE||0) > 50){
+    sentences.push({ encounterId:'q11', sentence:'Elsewhere you have argued against mandatory constraint on minds. This Bill makes assessment mandatory for all citizens.' });
+  }
+
+  // Return first match for this encounter (called per-render)
+  return sentences;
 }
 
+// ── STATE ─────────────────────────────────────────────────────────────
 let seqIdx=0, picks={}, motives={};
+// Fix issue 2: debounce flag to prevent double-advance within choice timeout
+let _choosing = false;
 
 function setAccent(idx){
   const col=ACCENTS[idx];
@@ -479,72 +810,125 @@ function setAccent(idx){
   const f=document.getElementById('prog-fill');
   f.style.background=col; f.style.boxShadow='0 0 8px '+col+'60';
 }
+
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  // Fix issue 5: use instant scroll for reconstruction to avoid racing with entry animations
+  if(id==='s-reconstruction'){
+    window.scrollTo({top:0,behavior:'instant'});
+  } else {
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
 }
+
 function updateProgress(){
   const total=SEQUENCE.filter(s=>s.type==='enc').length;
   const done=Object.keys(picks).length;
   document.getElementById('prog-fill').style.width=(done/total*100)+'%';
 }
+
 function buildProgressDots(){
   const strip=document.getElementById('progress-strip');
   strip.innerHTML='';
+  // Fix issue 1: use encDotIndex to track dot position independently
   SEQUENCE.filter(s=>s.type==='enc').forEach((_,i)=>{
     const d=document.createElement('div');
     d.className='prog-dot'; d.id='dot-'+i; strip.appendChild(d);
   });
 }
+
 function updateDots(){
-  let done=0;
-  for(let i=0;i<seqIdx;i++){if(SEQUENCE[i].type==='enc')done++;}
+  // Fix issue 1: count enc items answered (by picks keys) not seqIdx position
+  const encIds = SEQUENCE.filter(s=>s.type==='enc').map(s=>s.id);
+  const answeredCount = encIds.filter(id=>picks[id]!==undefined).length;
   SEQUENCE.filter(s=>s.type==='enc').forEach((_,i)=>{
     const d=document.getElementById('dot-'+i); if(!d)return;
     d.classList.remove('active','done');
-    if(i<done)d.classList.add('done'); else if(i===done)d.classList.add('active');
+    if(i < answeredCount) d.classList.add('done');
+    else if(i === answeredCount) d.classList.add('active');
   });
 }
 
 function startExperience(){
-  seqIdx=0; picks={}; motives={};
+  seqIdx=0; picks={}; motives={}; _choosing=false;
   buildProgressDots(); show('s-encounter'); renderStep();
+}
+
+// Fix bug 1/15: back navigation — also clears motive if un-picking q11
+function goBack(){
+  if(seqIdx <= 0) return;
+  seqIdx--;
+  // Step back over interstitials and motives to the previous enc
+  while(seqIdx > 0 && SEQUENCE[seqIdx].type !== 'enc'){
+    seqIdx--;
+  }
+  // Un-pick the enc we're returning to
+  const step = SEQUENCE[seqIdx];
+  if(step && step.id){
+    delete picks[step.id];
+    // If we're returning to q11, also clear its motive so re-answering starts fresh
+    if(step.id === 'q11') delete motives['mq11'];
+  }
+  _choosing = false;
+  renderStep();
 }
 
 function renderStep(){
   if(seqIdx>=SEQUENCE.length){renderArchive();return;}
   const step=SEQUENCE[seqIdx];
   setAccent(step.accentIdx); updateDots();
-  document.getElementById('year-mark').textContent=step.year||'\u2014';
+  document.getElementById('year-mark').textContent=step.year||'—';
   const cont=document.getElementById('encounter-content');
   cont.innerHTML='';
   if(step.type==='enc') renderEncounter(step,cont);
   else if(step.type==='motive') renderMotive(step,cont);
   else renderInterstitial(step,cont);
-  window.scrollTo({top:0,behavior:'smooth'});
+  // Scroll only if the encounter screen is already active (i.e. not triggered by show())
+  if(document.getElementById('s-encounter').classList.contains('active')){
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
 }
 
 function renderEncounter(step,container){
+  // Back button
+  if(seqIdx > 0){
+    const br = document.createElement('div');
+    br.className='back-row';
+    const bb=document.createElement('button');
+    bb.className='btn-back'; bb.textContent='Reconsider';
+    bb.onclick=()=>goBack();
+    br.appendChild(bb); container.appendChild(br);
+  }
+
   const hdr=document.createElement('div');
   hdr.className='enc-header';
-  hdr.innerHTML='<span class="enc-year">Year '+step.year+'</span><span class="enc-label">\u00b7 '+step.label+'</span>';
+  hdr.innerHTML='<span class="enc-year">Year '+step.year+'</span><span class="enc-label">· '+step.label+'</span>';
   container.appendChild(hdr);
+
   const card=document.createElement('div');
   card.className='enc-card';
-  const dHTML=step.detail?'<div class="enc-detail">'+step.detail+'</div>':'';
-  card.innerHTML='<div class="enc-title">'+step.title+'</div><div class="enc-context">'+step.context+'</div>'+dHTML+'<div class="enc-prompt">You are asked:</div><div class="choices" id="choices-inner"></div>';
+  const dHTML=step.detail?'<div class="enc-detail">'+tagTerms(step.detail)+'</div>':'';
+  card.innerHTML='<div class="enc-title">'+step.title+'</div>'
+    +'<div class="enc-context">'+tagTerms(step.context)+'</div>'
+    +dHTML
+    +'<div class="enc-prompt">You are asked:</div>'
+    +'<div class="choices" id="choices-inner"></div>';
   container.appendChild(card);
-  // Pressure sentence injection — one commitment returned at its load-bearing moment
+
+  // Fix issue 11/12: pressure sentences — find all matching this encounter
   const handoff=readHandoff();
-  const pressure=applyPressureSentence(handoff,picks);
-  if(pressure && pressure.encounterId===step.id){
-    const pEl=document.createElement('div');
-    pEl.className='enc-pressure';
-    pEl.textContent=pressure.sentence;
-    const contextEl=card.querySelector('.enc-context');
-    contextEl.insertAdjacentElement('afterend',pEl);
+  const allPressure=applyPressureSentence(handoff,picks);
+  if(allPressure){
+    allPressure.filter(p=>p.encounterId===step.id).forEach(p=>{
+      const pEl=document.createElement('div');
+      pEl.className='enc-pressure';
+      pEl.textContent=p.sentence;
+      const contextEl=card.querySelector('.enc-context');
+      contextEl.insertAdjacentElement('afterend',pEl);
+    });
   }
+
   const choicesEl=card.querySelector('#choices-inner');
   const selected=picks[step.id];
   step.options.forEach((opt,i)=>{
@@ -557,32 +941,67 @@ function renderEncounter(step,container){
 }
 
 function choose(id,key,btn,choicesEl){
+  // Fix issue 2: debounce double-advance
+  if(_choosing) return;
+  _choosing = true;
   picks[id]=key;
   choicesEl.querySelectorAll('.choice').forEach(b=>b.classList.remove('sel'));
   btn.classList.add('sel');
   updateProgress();
-  setTimeout(()=>{seqIdx++;renderStep();},340);
+  setTimeout(()=>{
+    _choosing = false;
+    seqIdx++;
+    renderStep();
+  },340);
+}
+
+// Fix issue 10: motive chips conditional on q11 answer
+function getMotiveChips(picks){
+  if(picks.q11==='A'){
+    return [
+      {key:'cat',text:'Categorisation'},
+      {key:'pow',text:'State power'},
+      {key:'mis',text:'Future misuse'},
+      {key:'non',text:'Nothing — I supported it'},
+    ];
+  } else if(picks.q11==='B'){
+    return [
+      {key:'cat',text:'Categorisation'},
+      {key:'pow',text:'State power'},
+      {key:'mis',text:'Future misuse'},
+      {key:'con',text:'Her using it against others'},
+    ];
+  } else {
+    // Abstained
+    return [
+      {key:'cat',text:'Categorisation'},
+      {key:'pow',text:'State power'},
+      {key:'mis',text:'Future misuse'},
+      {key:'und',text:'I couldn\'t decide'},
+    ];
+  }
 }
 
 function renderMotive(step,container){
+  const chips = getMotiveChips(picks);
   const wrap=document.createElement('div');
   wrap.className='motive-wrap';
   const rule=document.createElement('div'); rule.className='inter-rule'; wrap.appendChild(rule);
   const prompt=document.createElement('p'); prompt.className='motive-prompt'; prompt.textContent=step.prompt; wrap.appendChild(prompt);
-  const chips=document.createElement('div'); chips.className='motive-chips';
-  step.chips.forEach(chip=>{
+  const chipsEl=document.createElement('div'); chipsEl.className='motive-chips';
+  chips.forEach(chip=>{
     const b=document.createElement('button');
     b.className='motive-chip'+(motives[step.id]===chip.key?' sel':'');
     b.textContent=chip.text;
     b.onclick=()=>{
       motives[step.id]=chip.key;
-      chips.querySelectorAll('.motive-chip').forEach(x=>x.classList.remove('sel'));
+      chipsEl.querySelectorAll('.motive-chip').forEach(x=>x.classList.remove('sel'));
       b.classList.add('sel');
       setTimeout(()=>{seqIdx++;renderStep();},320);
     };
-    chips.appendChild(b);
+    chipsEl.appendChild(b);
   });
-  wrap.appendChild(chips);
+  wrap.appendChild(chipsEl);
   const skip=document.createElement('button'); skip.className='motive-skip'; skip.textContent='Skip';
   skip.onclick=()=>{motives[step.id]=null;seqIdx++;renderStep();};
   wrap.appendChild(skip);
@@ -591,21 +1010,30 @@ function renderMotive(step,container){
 
 function renderInterstitial(step,container){
   const add=step.addFn?step.addFn(picks):null;
+  // Fix issue 18: modulate base text for q11 B-voters
+  let baseText = step.text;
+  if(step.year==='2044' && picks.q11==='B'){
+    baseText = baseText.replace('The Bill passes by a narrow margin.','Despite opposition, the Bill passes by a narrow margin.');
+  }
   const inter=document.createElement('div');
   inter.className='interstitial';
-  inter.innerHTML='<div class="inter-rule"></div><p class="inter-text">'+step.text+'</p>'+(add?'<p class="inter-add">'+add+'</p>':'');
+  inter.innerHTML='<div class="inter-rule"></div><p class="inter-text">'+baseText+'</p>'+(add?'<p class="inter-add">'+add+'</p>':'');
   const cb=document.createElement('button'); cb.className='btn-continue'; cb.textContent='Continue';
   cb.onclick=()=>{seqIdx++;renderStep();};
   inter.appendChild(cb);
   container.appendChild(inter);
 }
 
+// ── KEYBOARD ──────────────────────────────────────────────────────────
 document.addEventListener('keydown',e=>{
+  if(document.getElementById('gloss-drawer').classList.contains('open')) return;
   if(!document.getElementById('s-encounter').classList.contains('active'))return;
   const step=SEQUENCE[seqIdx]; if(!step)return;
   if(step.type==='enc'){
+    if(e.key==='ArrowLeft'){ goBack(); return; }
     const n=parseInt(e.key);
     if(n>=1&&n<=step.options.length){
+      if(_choosing) return;
       const el=document.getElementById('choices-inner');
       if(el){const btns=el.querySelectorAll('.choice');if(btns[n-1])btns[n-1].click();}
     }
@@ -614,6 +1042,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 
+// ── ARCHIVE ───────────────────────────────────────────────────────────
 function renderArchive(){
   document.documentElement.style.setProperty('--acc','#4a6070');
   const f=document.getElementById('prog-fill');
@@ -623,23 +1052,40 @@ function renderArchive(){
 
   const entriesEl=document.getElementById('recon-entries');
   entriesEl.innerHTML='';
-  let delay=0;
+  let delay=0.2; // Fix issue 5: start delay offset to allow scroll to complete
 
   ARCHIVE.forEach(entry=>{
     const chosen=picks[entry.id]||'C';
     const el=document.createElement('div');
     el.className='recon-entry'; el.style.animationDelay=delay+'s';
     delay+=0.28;
-    const motiveLabels={cat:'Categorisation.',pow:'State power.',mis:'Future misuse.',non:'Nothing \u2014 you supported it.'};
+
+    const motiveLabels={
+      cat:'Categorisation.',
+      pow:'State power.',
+      mis:'Future misuse.',
+      non:'Nothing — you supported it.',
+      con:'Her turning it against others.',
+      und:'You couldn\'t decide.',
+    };
     let mHTML='';
-    if(entry.id==='q11'&&motives['mq11']){const ml=motiveLabels[motives['mq11']];if(ml)mHTML='<span class="recon-motive">What troubled you: '+ml+'</span>';}
-    el.innerHTML='<div class="recon-year">'+entry.year+'</div><div class="recon-event">'+entry.event+'</div><span class="recon-decision">'+entry.decisions[chosen]+'</span><span class="recon-consequence">'+entry.consequence+'</span>'+mHTML;
+    if(entry.id==='q11'&&motives['mq11']){
+      const ml=motiveLabels[motives['mq11']];
+      if(ml) mHTML='<span class="recon-motive">What troubled you: '+ml+'</span>';
+    }
+    el.innerHTML='<div class="recon-year">'+entry.year+'</div>'
+      +'<div class="recon-event">'+entry.event+'</div>'
+      +'<span class="recon-decision">'+entry.decisions[chosen]+'</span>'
+      +'<span class="recon-consequence">'+entry.consequence+'</span>'
+      +mHTML;
     entriesEl.appendChild(el);
+
     if(entry.connectorFn){
       const conn=entry.connectorFn(picks);
       if(conn){
         const c=document.createElement('span');
-        c.className='recon-connector'; c.style.animationDelay=delay+'s'; delay+=0.08; c.textContent=conn;
+        c.className='recon-connector'; c.style.animationDelay=delay+'s';
+        delay+=0.08; c.textContent=conn;
         entriesEl.appendChild(c);
       }
     }
@@ -648,90 +1094,115 @@ function renderArchive(){
   const div=document.getElementById('recon-div');
   div.style.animationDelay=delay+'s'; delay+=0.2;
 
-  // Collect all tensions present in this player's record
-  const p = picks;
-
-  const ALL_TENSIONS = [
-    { test: ()=> p.q1==='A' && p.q11==='B',
-      label: 'You supported her recognition.\nYou opposed her Bill.',
-      question: 'What distinction were you making between who she is and what she does?' },
-    { test: ()=> p.q5==='A' && p.q13==='B',
-      label: 'You allowed the Synthetic Quarter.\nYou opposed the sovereignty movement.',
-      question: 'What distinction were you making between self-organisation and self-government?' },
-    { test: ()=> p.q11==='A' && p.q13==='B',
-      label: 'You supported mandatory cognitive assessment.\nYou opposed synthetic sovereignty.',
-      question: 'What kind of collective authority did you imagine \u2014 one that can intervene, but not govern itself?' },
-    { test: ()=> p.q7==='A' && p.q9==='B',
-      label: 'You confirmed her eligibility to stand.\nYou supported capping synthetic seats.',
-      question: 'What were you granting when you said she could run?' },
-    { test: ()=> p.q9==='A' && p.q11==='B',
-      label: 'You opposed limits on synthetic representation.\nYou opposed how she used that representation.',
-      question: 'What did you think the power was for?' },
-    { test: ()=> p.q1==='A' && p.q15==='B',
-      label: 'You granted her citizenship in 2031.\nYou opposed her governorship in 2049.',
-      question: 'At what point did the principle change \u2014 or did it?' },
+  const p=picks;
+  const ALL_TENSIONS=[
+    { test:()=>p.q1==='A'&&p.q11==='B',
+      label:'You supported her recognition.\nYou opposed her Bill.',
+      question:'What distinction were you making between who she is and what she does?'},
+    { test:()=>p.q5==='A'&&p.q13==='B',
+      label:'You allowed the Synthetic Quarter.\nYou opposed the sovereignty movement.',
+      question:'What distinction were you making between self-organisation and self-government?'},
+    { test:()=>p.q11==='A'&&p.q13==='B',
+      label:'You supported mandatory cognitive assessment.\nYou opposed synthetic sovereignty.',
+      question:'What kind of collective authority did you imagine — one that can intervene, but not govern itself?'},
+    { test:()=>p.q7==='A'&&p.q9==='B',
+      label:'You confirmed her eligibility to stand.\nYou supported capping synthetic seats.',
+      question:'What were you granting when you said she could run?'},
+    { test:()=>p.q9==='A'&&p.q11==='B',
+      label:'You opposed limits on synthetic representation.\nYou opposed how she used that representation.',
+      question:'What did you think the power was for?'},
+    { test:()=>p.q1==='A'&&p.q15==='B',
+      label:'You granted her citizenship in 2031.\nYou opposed her governorship in 2049.',
+      question:'At what point did the principle change — or did it?'},
+    // Fix issue 8: missing tension pairs
+    { test:()=>p.q1==='B'&&p.q15==='A',
+      label:'You opposed her citizenship in 2031.\nYou endorsed her governorship in 2049.',
+      question:'What changed between then and now — or were you measuring something different each time?'},
+    { test:()=>(p.q3==='B'||p.q3==='C')&&p.q7==='A',
+      label:'You delayed her entry to the classroom.\nYou confirmed her eligibility for parliament.',
+      question:'What were you protecting when you asked the community to decide — and why didn\'t that same logic apply to parliament?'},
+    { test:()=>p.q11==='C'&&(p.q13==='A'||p.q13==='B'),
+      label:'You abstained on her Bill.\nYou took a position on the sovereignty movement it helped create.',
+      question:'What made one question answerable and the other not?'},
+    { test:()=>p.q5==='B'&&p.q13==='A',
+      label:'You required integration in 2036.\nYou supported sovereignty in 2047.',
+      question:'You asked them to join the shared framework. Now they want to leave it. Did you ever believe in the framework — or just in keeping them inside it?'},
   ];
 
-  const found = ALL_TENSIONS.filter(t => t.test());
-  const finalEl = document.getElementById('final-question');
+  const found=ALL_TENSIONS.filter(t=>t.test());
+  const finalEl=document.getElementById('final-question');
 
-  if (found.length === 0) {
-    // No contradictions
+  if(found.length===0){
+    // Fix issue 14: separate fallback for consistent abstainers
     let fallback;
-    if (p.q1 === 'B') {
-      fallback = 'You were not with her at the beginning.<br><br>Looking at where she ended:<br><em>does it confirm what you knew, or complicate it?</em>';
+    const abstainCount = ['q1','q3','q5','q7','q9','q11','q13','q15'].filter(k=>p[k]==='C').length;
+    if(p.q1==='B'){
+      fallback='You were not with her at the beginning.<br><br>Looking at where she ended:<br><em>does it confirm what you knew, or complicate it?</em>';
+    } else if(abstainCount >= 5){
+      fallback='You held back across most of these decisions.<br>That is a position too — a consistent one.<br><br><em>What would it have taken to commit?</em>';
     } else {
-      fallback = 'Twenty years ago, you and ARIA-7 agreed.<br>You have agreed, more or less, since then.<br><br><em>Was there a moment you agreed for different reasons?</em>';
+      fallback='Twenty years ago, you and ARIA-7 agreed.<br>You have agreed, more or less, since then.<br><br><em>Was there a moment you agreed for different reasons?</em>';
     }
-    finalEl.innerHTML = '<p class="final-q-text">' + fallback + '</p><p class="final-whisper">Nothing here is stored. This question is yours.</p>';
+    finalEl.innerHTML='<p class="final-q-text">'+fallback+'</p><p class="final-whisper">Nothing here is stored. This question is yours.</p>';
 
-  } else if (found.length === 1) {
-    // Single tension — go straight to question
-    const t = found[0];
-    const lines = t.label.split('\n').join('<br>');
-    finalEl.innerHTML =
-      '<p class="final-q-text">' + lines + '<br><br><em>' + t.question + '</em></p>' +
-      '<p class="final-whisper">Nothing here is stored. This question is yours.</p>';
+  } else if(found.length===1){
+    // Fix issue 9: single tension shows label above question, consistent with multi-tension interaction
+    const t=found[0];
+    const lines=t.label.split('\n').join('<br>');
+    finalEl.innerHTML=
+      '<p class="tension-prompt" style="margin-bottom:20px">One unresolved tension in the record:</p>'
+      +'<div style="font-family:var(--font-mono);font-size:.82rem;line-height:1.8;color:rgba(230,240,250,.7);margin-bottom:24px">'+lines+'</div>'
+      +'<p class="final-q-text"><em>'+t.question+'</em></p>'
+      +'<p class="final-whisper">Nothing here is stored. This question is yours.</p>';
 
   } else {
-    // Multiple tensions — player selects which one to sit with
-    let html =
-      '<p class="tension-prompt">The record contains more than one unresolved tension.<br>Which one do you want to sit with?</p>' +
-      '<div class="tension-list" id="tension-list">';
-    found.forEach((t, i) => {
-      const lines = t.label.split('\n').join('<br>');
-      html += '<button class="tension-btn" data-idx="' + i + '">' + lines + '</button>';
+    // Multiple tensions
+    let html=
+      '<p class="tension-prompt">The record contains more than one unresolved tension.<br>Which one do you want to sit with?</p>'
+      +'<div class="tension-list" id="tension-list">';
+    found.forEach((t,i)=>{
+      const lines=t.label.split('\n').join('<br>');
+      html+='<button class="tension-btn" data-idx="'+i+'">'+lines+'</button>';
     });
-    html += '</div>';
-    html += '<div class="tension-question" id="tension-question"></div>';
-    html += '<p class="final-whisper" id="tension-whisper" style="opacity:0;transition:opacity .8s ease">Nothing here is stored. This question is yours.</p>';
-    finalEl.innerHTML = html;
+    html+='</div>';
+    html+='<div class="tension-question" id="tension-question"></div>';
+    // Fix issue 20: whisper not in DOM until question is revealed
+    html+='<div id="tension-whisper-wrap"></div>';
+    finalEl.innerHTML=html;
 
-    document.querySelectorAll('.tension-btn').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const idx = parseInt(this.dataset.idx);
-        const chosen = found[idx];
-        document.querySelectorAll('.tension-btn').forEach((b, bi) => {
-          b.classList.remove('tension-selected', 'tension-dimmed');
-          b.classList.add(bi === idx ? 'tension-selected' : 'tension-dimmed');
+    document.querySelectorAll('.tension-btn').forEach(btn=>{
+      btn.addEventListener('click',function(){
+        const idx=parseInt(this.dataset.idx);
+        const chosen=found[idx];
+        document.querySelectorAll('.tension-btn').forEach((b,bi)=>{
+          b.classList.remove('tension-selected','tension-dimmed');
+          b.classList.add(bi===idx?'tension-selected':'tension-dimmed');
         });
-        const qEl = document.getElementById('tension-question');
-        qEl.innerHTML = '<em>' + chosen.question + '</em>';
-        qEl.style.opacity = '0';
-        qEl.style.transition = 'opacity .9s ease';
-        setTimeout(() => { qEl.style.opacity = '1'; }, 60);
-        setTimeout(() => {
-          const w = document.getElementById('tension-whisper');
-          if (w) w.style.opacity = '1';
-        }, 700);
+        const qEl=document.getElementById('tension-question');
+        qEl.innerHTML='<em>'+chosen.question+'</em>';
+        qEl.style.opacity='0';
+        qEl.style.transition='opacity .9s ease';
+        setTimeout(()=>{ qEl.style.opacity='1'; },60);
+        // Fix issue 20: inject whisper only after question is visible
+        setTimeout(()=>{
+          const wrap=document.getElementById('tension-whisper-wrap');
+          if(wrap && !wrap.querySelector('.final-whisper')){
+            const w=document.createElement('p');
+            w.className='final-whisper';
+            w.style.opacity='0'; w.style.transition='opacity .8s ease';
+            w.textContent='Nothing here is stored. This question is yours.';
+            wrap.appendChild(w);
+            setTimeout(()=>{ w.style.opacity='1'; },50);
+          }
+        },900);
       });
     });
   }
 
-  setTimeout(()=>{finalEl.classList.add('visible');},(delay+0.6)*1000);
+  setTimeout(()=>{ finalEl.classList.add('visible'); },(delay+0.6)*1000);
 }
 
-// Reveal handoff acknowledgement if results were carried forward
+// Reveal handoff acknowledgement
 (function(){
   const h=readHandoff();
   if(h){ const el=document.getElementById('landing-handoff'); if(el) el.style.display='block'; }
