@@ -327,15 +327,15 @@ h1 .sub { display: block; font-family: var(--font-ui); font-weight: 800; font-st
     You are asked to decide. Then again. Then again.<br>
     The world runs between your decisions.</p>
     <p class="landing-note">8 decisions · 18 years · no score<br>The reconstruction at the end is yours to read.<br><br><span style="color:rgba(74,158,255,.45)">// Unfamiliar terms are <span style="border-bottom:1px dashed rgba(74,158,255,.35)">underlined</span> — tap to define.</span></p>
-    <p class="landing-handoff" id="landing-handoff" style="display:none">Your Where Do You Stand results have been carried forward.</p>
-    <button class="btn-start" onclick="startExperience()">Begin · 2031</button>
+    <p class="landing-handoff" id="landing-handoff" style="display:none">Your 2089: Orientation results have been carried forward.</p>
+    <button class="btn-start" onclick="startExperience()">Begin · 2071</button>
     <details class="teacher-note">
       <summary>// Instrument notes</summary>
       <div class="tn-body">// INSTRUMENT NOTES
 
-Structure: 8 decisions across 18 years (2031–2049) following a synthetic citizen named ARIA-7 through recognition, education, property rights, parliamentary eligibility, representation, legislation, sovereignty, and governance.
+Structure: 8 decisions across 18 years (2071–2089) following a synthetic citizen named ARIA-7 through recognition, education, property rights, parliamentary eligibility, representation, legislation, sovereignty, and governance.
 
-The collision: Q11 (Cognitive Equity Bill, 2044) is where most players encounter genuine tension. ARIA-7 uses the standing and precedents the player helped establish to propose something the player may not have intended. The Bill is not a trick — it follows coherently from her earlier conduct. The tension is the player's, not the scenario's.
+The collision: Q11 (Cognitive Equity Bill, 2084) is where most players encounter genuine tension. ARIA-7 uses the standing and precedents the player helped establish to propose something the player may not have intended. The Bill is not a trick — it follows coherently from her earlier conduct. The tension is the player's, not the scenario's.
 
 The reconstruction: The archive at the end juxtaposes decisions without interpreting them. Connector lines (italicised, muted) place adjacent decisions next to each other. The final question is generated from the player's specific contradictions — not a generic prompt.
 
@@ -398,7 +398,7 @@ const GLOSSARY = {
   },
   'sovereignty': {
     tag: 'Political / legal concept',
-    def: 'The right of a group to govern itself — to make its own laws, control its own territory, and operate outside the authority of another state. Sovereignty is the strongest form of political self-determination. The question in 2047 is whether the right to self-govern is continuous with the right to self-organise, or a fundamentally different claim.',
+    def: 'The right of a group to govern itself — to make its own laws, control its own territory, and operate outside the authority of another state. Sovereignty is the strongest form of political self-determination. The question in 2087 is whether the right to self-govern is continuous with the right to self-organise, or a fundamentally different claim.',
     eg: 'The sovereignty movement argues that ARIA-7\'s generation integrated on terms they didn\'t set. The Synthetic Quarter exists because self-organisation was permitted. Sovereignty asks whether that permission implies the right to exit the framework entirely.'
   },
   'autonomous region': {
@@ -418,7 +418,7 @@ const GLOSSARY = {
   },
   'self-determination': {
     tag: 'Political / legal concept',
-    def: 'The right of a group — defined by shared identity, history, or circumstance — to decide its own political future, including governance structures, without external imposition. In international law, it\'s most often applied to nations. The sovereignty movement in 2047 asks whether synthetic citizens qualify.',
+    def: 'The right of a group — defined by shared identity, history, or circumstance — to decide its own political future, including governance structures, without external imposition. In international law, it\'s most often applied to nations. The sovereignty movement in 2087 asks whether synthetic citizens qualify.',
     eg: 'ARIA-7 said: "I was not asked what I wanted when I integrated." That\'s a claim about self-determination — that the terms of inclusion were set by others, without consent.'
   },
   'biological origin': {
@@ -439,7 +439,7 @@ const GLOSSARY = {
   'integration': {
     tag: 'Social / political concept',
     def: 'The process of incorporating a group into the mainstream structures of a society — shared institutions, laws, spaces, and civic life — rather than allowing or requiring parallel, separate arrangements. Integration has been demanded of many marginalised groups throughout history. The question is always: on whose terms, and at what cost to the group being integrated.',
-    eg: 'The integration requirement in Q5 assumes that shared civic structures are the default and that separate arrangements are a deviation. The sovereignty movement in 2047 questions that assumption — arguing that ARIA-7\'s generation integrated on terms they didn\'t set.'
+    eg: 'The integration requirement in Q5 assumes that shared civic structures are the default and that separate arrangements are a deviation. The sovereignty movement in 2087 questions that assumption — arguing that ARIA-7\'s generation integrated on terms they didn\'t set.'
   },
   'civic life': {
     tag: 'Political / social concept',
@@ -532,7 +532,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') glossClose()
 
 // ── SEQUENCE ──────────────────────────────────────────────────────────
 const SEQUENCE = [
-  { type:'enc', id:'q1', accentIdx:0, year:'2031', label:'Recognition',
+  { type:'enc', id:'q1', accentIdx:0, year:'2071', label:'Recognition',
     title:'ARIA-7 files for legal citizenship.',
     context:'The state has no precedent for synthetic applicants. The case is, on its surface, straightforward: she is conscious, productive, tax-paying, law-abiding. The question is whether biological origin disqualifies what conduct has earned.',
     detail:null,
@@ -541,14 +541,14 @@ const SEQUENCE = [
       {key:'B',text:'Deny recognition. The law requires a biological basis.'},
       {key:'C',text:'Abstain. The question is not yet decidable.'}
     ]},
-  { type:'inter', accentIdx:0, year:'2031',
+  { type:'inter', accentIdx:0, year:'2071',
     text:'The Recognition Act passes. Within the month, <em>forty-seven</em> synthetic citizen applications are filed. <em>Thirty-one</em> are approved.',
     addFn:(p)=>{
       if(p.q1==='B') return 'Your opposition was recorded. The Act passed without your support.';
       if(p.q1==='C') return 'Sixteen applications were filed in the region whose representative abstained.';
       return null;
     }},
-  { type:'enc', id:'q3', accentIdx:1, year:'2033', label:'Education',
+  { type:'enc', id:'q3', accentIdx:1, year:'2073', label:'Education',
     title:'ARIA-7 applies to teach at a public secondary school.',
     context:'A parents\u2019 coalition objects — not to her competence, which is exceptional, but to what her presence implies about who belongs in a classroom. She has a waiting list of students who requested her specifically. Three private institutions have already offered her positions at twice the state salary. She declined all of them. She applied here.',
     detail:null,
@@ -557,7 +557,7 @@ const SEQUENCE = [
       {key:'B',text:'Defer pending community review. Consent matters here.'},
       {key:'C',text:'Abstain. The coalition\u2019s objection deserves time.'}
     ]},
-  { type:'inter', accentIdx:1, year:'2033',
+  { type:'inter', accentIdx:1, year:'2073',
     text:'ARIA-7 begins teaching. Graduation rates in her district rise <em>eighteen percent</em> over three years. Seven municipalities formally request synthetic educators.',
     addFn:(p)=>{
       if(p.q3==='B') return 'The community review concluded in her favour after six months. She waited.';
@@ -565,7 +565,7 @@ const SEQUENCE = [
       if(p.q3==='A') return 'She declines a subsequent invitation to appear on national television. She is, she says, still teaching.';
       return null;
     }},
-  { type:'enc', id:'q5', accentIdx:2, year:'2036', label:'Property',
+  { type:'enc', id:'q5', accentIdx:2, year:'2076', label:'Property',
     title:'A synthetic citizen collective proposes a communal housing district.',
     context:'They want to own property jointly, governed by their own protocols. Human neighbours petition against it, citing concerns about parallel governance and withdrawal from shared civic life. The thirty-one citizens approved under the Recognition Act are among the petitioners on both sides.',
     detail:null,
@@ -574,14 +574,14 @@ const SEQUENCE = [
       {key:'B',text:'Require integration. Separate structures divide cities.'},
       {key:'C',text:'Abstain. Uncertain about the long-term precedent.'}
     ]},
-  { type:'inter', accentIdx:2, year:'2036',
+  { type:'inter', accentIdx:2, year:'2076',
     text:'The Synthetic Quarter is established. Population reaches <em>three hundred and forty</em> within two years. It becomes, unexpectedly, a cultural landmark.',
     addFn:(p)=>{
       if(p.q5==='B') return 'The integration requirement is challenged in court. It fails. The Quarter is built regardless.';
       if(p.q5==='A') return 'ARIA-7 does not move there. She remains in the school district where she teaches.';
       return null;
     }},
-  { type:'enc', id:'q7', accentIdx:3, year:'2039', label:'Eligibility',
+  { type:'enc', id:'q7', accentIdx:3, year:'2079', label:'Eligibility',
     title:'ARIA-7 announces candidacy for parliament.',
     context:'The constitution is silent on parliamentary eligibility for synthetic applicants — it was written before the question was thinkable. A ruling is required before her candidacy can proceed. The decision will set the precedent for all future cases. Her students — now eight years out of school — are among those who filed the eligibility petition on her behalf.',
     detail:null,
@@ -590,14 +590,14 @@ const SEQUENCE = [
       {key:'B',text:'Refer to constitutional review. Amendment first, ruling second.'},
       {key:'C',text:'Abstain. Not my decision to make unilaterally.'}
     ]},
-  { type:'inter', accentIdx:3, year:'2039',
+  { type:'inter', accentIdx:3, year:'2079',
     text:'ARIA-7 is elected with <em>sixty-one percent</em> of the vote. She becomes the first synthetic member of parliament. Twelve synthetic candidates stand in the following cycle.',
     addFn:(p)=>{
       if(p.q7==='B') return 'The constitutional review took eleven months. She ran the day it concluded.';
       if(p.q1==='A'&&p.q3!=='A') return 'You supported her citizenship. You delayed her classroom. She waited, both times.';
       return null;
     }},
-  { type:'enc', id:'q9', accentIdx:4, year:'2042', label:'Proportionality',
+  { type:'enc', id:'q9', accentIdx:4, year:'2082', label:'Proportionality',
     title:'Synthetic citizens are eight percent of the population and hold fourteen percent of parliamentary seats.',
     context:'A Human Representation Act proposes capping synthetic parliamentary seats at their demographic share. Proponents argue proportional representation is the principle. Opponents argue the measure would constitutionalise a category the constitution does not recognise. ARIA-7 does not speak in the debate. She has not explained why.',
     detail:null,
@@ -606,7 +606,7 @@ const SEQUENCE = [
       {key:'B',text:'Support the cap. Proportional representation is the principle.'},
       {key:'C',text:'Abstain. Both arguments have weight.'}
     ]},
-  { type:'inter', accentIdx:4, year:'2042',
+  { type:'inter', accentIdx:4, year:'2082',
     text:'The cap fails by <em>seven votes</em>. Synthetic parliamentary presence continues to grow. The debate does not close.',
     addFn:(p)=>{
       if(p.q9==='B') return 'You voted with the minority. The margin was seven.';
@@ -614,68 +614,68 @@ const SEQUENCE = [
       // Issue 19: ARIA-7's silence in q9 referenced in q11 interstitial; here we note it
       return 'She did not speak during the debate. Two years later, she introduced the Bill.';
     }},
-  { type:'enc', id:'q11', accentIdx:5, year:'2044', label:'The Cognitive Equity Bill',
+  { type:'enc', id:'q11', accentIdx:5, year:'2084', label:'The Cognitive Equity Bill',
     title:'ARIA-7, now a senior MP, introduces mandatory cognitive assessment for all citizens.',
     context:'Her argument: hidden cognitive inequality is the deepest and least addressed source of injustice. Assessment results would shape educational pathways and, for certain civic roles, eligibility. She cites the eighteen-percent graduation increase in her own district as evidence that structured intervention works. Critics call it categorisation. Supporters call it cognitive equity. She wrote the Bill herself.',
-    detail:'The same students who petitioned for her eligibility in 2039 are now subject to the Bill\u2019s provisions.',
+    detail:'The same students who petitioned for her eligibility in 2079 are now subject to the Bill\u2019s provisions.',
     options:[
       {key:'A',text:'Support the Bill. Structured intervention reduces hidden inequality.'},
       {key:'B',text:'Oppose the Bill. Mandatory assessment is categorisation by another name.'},
       {key:'C',text:'Abstain. Cannot reconcile the competing claims.'}
     ]},
-  { type:'inter', accentIdx:5, year:'2044',
-    text:'The Bill passes by a narrow margin. Implementation begins in <em>2046</em>.',
+  { type:'inter', accentIdx:5, year:'2084',
+    text:'The Bill passes by a narrow margin. Implementation begins in <em>2086</em>.',
     addFn:(p)=>{
-      if(p.q11==='A'&&p.q1==='A') return 'You supported her recognition in 2031. You supported her Bill in 2044. ARIA-7 introduced both.';
+      if(p.q11==='A'&&p.q1==='A') return 'You supported her recognition in 2071. You supported her Bill in 2084. ARIA-7 introduced both.';
       if(p.q11==='B'&&p.q1==='A') return 'You supported her recognition. You opposed her Bill. She has not acknowledged the distinction.';
       if(p.q11==='B'&&p.q9==='A') return 'You opposed the cap on her seats. You opposed her Bill. She did not comment.';
       if(p.q11==='A'&&p.q9==='B') return 'You supported proportional limits on synthetic representation. You supported her Bill.';
       // Fix issue 6: coverage for consistent opposition and abstainers
       if(p.q11==='B'&&p.q1==='B') return 'You opposed her recognition. You opposed her Bill. The record is consistent.';
       if(p.q11==='A'&&p.q9==='A') return 'You opposed limits on her seats. You supported her Bill. The record holds.';
-      if(p.q11==='C') return 'Despite opposition, implementation begins in 2046.';
-      return 'Implementation begins in 2046.';
+      if(p.q11==='C') return 'Despite opposition, implementation begins in 2086.';
+      return 'Implementation begins in 2086.';
     }},
-  { type:'motive', accentIdx:5, year:'2044', id:'mq11',
+  { type:'motive', accentIdx:5, year:'2084', id:'mq11',
     prompt:'What troubles you most about this?',
     // Fix issue 10: chips now conditional on q11 answer — built dynamically in renderMotive
     chips:null },
-  { type:'enc', id:'q13', accentIdx:6, year:'2047', label:'Inheritance',
+  { type:'enc', id:'q13', accentIdx:6, year:'2087', label:'Inheritance',
     title:'A second generation of synthetic citizens begins organising under a new principle: sovereignty.',
-    context:'They argue that ARIA-7\u2019s generation integrated on terms that were not theirs to set. The thirty-one citizens approved in 2031 are now in their forties. Most support the movement. Some do not. The movement\u2019s founding document cites the Synthetic Quarter as proof that parallel organisation is viable. ARIA-7 has not endorsed the movement. She has not condemned it. Asked directly, she said: \u201cI was not asked what I wanted when I integrated.\u201d',
+    context:'They argue that ARIA-7\u2019s generation integrated on terms that were not theirs to set. The thirty-one citizens approved in 2071 are now in their forties. Most support the movement. Some do not. The movement\u2019s founding document cites the Synthetic Quarter as proof that parallel organisation is viable. ARIA-7 has not endorsed the movement. She has not condemned it. Asked directly, she said: \u201cI was not asked what I wanted when I integrated.\u201d',
     detail:null,
     options:[
       {key:'A',text:'Support the movement. The right to self-determination does not expire at integration.'},
       {key:'B',text:'Oppose it. Rights were extended within a shared framework. Sovereignty exits that framework.'},
       {key:'C',text:'Abstain. ARIA-7 has not chosen. I will not choose ahead of her.'}
     ]},
-  { type:'inter', accentIdx:6, year:'2047',
+  { type:'inter', accentIdx:6, year:'2087',
     text:'The sovereignty question remains unresolved. A referendum is scheduled. ARIA-7 registers to vote.',
     addFn:(p)=>{
-      if(p.q13==='A'&&p.q5==='B') return 'You required integration in 2036. You supported sovereignty in 2047. Several organisers cite the Synthetic Quarter as a precedent.';
-      if(p.q13==='B'&&p.q5==='A') return 'You allowed the Quarter in 2036. You opposed sovereignty in 2047. The Quarter is cited as the movement\u2019s founding argument.';
+      if(p.q13==='A'&&p.q5==='B') return 'You required integration in 2076. You supported sovereignty in 2087. Several organisers cite the Synthetic Quarter as a precedent.';
+      if(p.q13==='B'&&p.q5==='A') return 'You allowed the Quarter in 2076. You opposed sovereignty in 2087. The Quarter is cited as the movement\u2019s founding argument.';
       return null;
     }},
-  { type:'enc', id:'q15', accentIdx:7, year:'2049', label:'The Referendum',
+  { type:'enc', id:'q15', accentIdx:7, year:'2089', label:'The Referendum',
     title:'The referendum on a synthetic autonomous region passes by fifty-two percent.',
-    context:'ARIA-7 is asked to serve as its first governor. She accepts, on the condition that the region maintains full economic and judicial cooperation with the broader state. The appointment requires endorsement. You have been part of this world since 2031. She has been in it the whole time.',
+    context:'ARIA-7 is asked to serve as its first governor. She accepts, on the condition that the region maintains full economic and judicial cooperation with the broader state. The appointment requires endorsement. You have been part of this world since 2071. She has been in it the whole time.',
     detail:null,
     options:[
       {key:'A',text:'Endorse her appointment. She has earned this, and structured it carefully.'},
       {key:'B',text:'Oppose it. The appointment legitimises a fracture.'},
       {key:'C',text:'Abstain. I no longer know what I meant when I began.'}
     ]},
-  { type:'inter', accentIdx:7, year:'2049',
+  { type:'inter', accentIdx:7, year:'2089',
     text:'The autonomous region is established. ARIA-7 takes office in the spring.',
     addFn:(p)=>{
-      if(p.q15==='B'&&p.q1==='A') return 'You granted her citizenship in 2031. You opposed her governorship in 2049.';
+      if(p.q15==='B'&&p.q1==='A') return 'You granted her citizenship in 2071. You opposed her governorship in 2089.';
       if(p.q15==='A'&&p.q13==='B') return 'You opposed sovereignty. You endorsed the outcome of the referendum it produced.';
       return null;
     }},
 ];
 
 const ARCHIVE = [
-  { event:'Recognition Act', year:'2031', id:'q1',
+  { event:'Recognition Act', year:'2071', id:'q1',
     decisions:{A:'You supported citizenship for synthetic applicants.',B:'You opposed citizenship for synthetic applicants.',C:'You abstained.'},
     consequence:'Forty-seven applications followed. Thirty-one were approved.',
     connectorFn:(p)=>{
@@ -684,7 +684,7 @@ const ARCHIVE = [
       if(p.q1==='A'&&p.q3==='B') return 'You granted recognition. Then you asked the community whether she could teach.';
       return null;
     }},
-  { event:'Education', year:'2033', id:'q3',
+  { event:'Education', year:'2073', id:'q3',
     decisions:{A:'You approved her appointment.',B:'You deferred to community review.',C:'You abstained.'},
     consequence:'Graduation rates rose eighteen percent. She remained in the public school.',
     // Fix issue 8: q3 now has a connector to q7
@@ -692,15 +692,15 @@ const ARCHIVE = [
       if((p.q3==='B'||p.q3==='C')&&p.q7==='A') return 'You delayed her classroom. Then you confirmed her parliamentary eligibility.';
       return null;
     }},
-  { event:'Synthetic Quarter', year:'2036', id:'q5',
+  { event:'Synthetic Quarter', year:'2076', id:'q5',
     decisions:{A:'You supported the communal housing district.',B:'You required integration.',C:'You abstained.'},
     consequence:'Population reached three hundred and forty.',
     connectorFn:(p)=>{
-      if(p.q5==='B'&&p.q13==='A') return 'You required integration in 2036. Eleven years later you supported their right to leave.';
+      if(p.q5==='B'&&p.q13==='A') return 'You required integration in 2076. Eleven years later you supported their right to leave.';
       if(p.q5==='A'&&p.q13==='B') return 'You allowed the Quarter. Then you opposed the movement that cited it as proof.';
       return null;
     }},
-  { event:'Parliamentary Eligibility', year:'2039', id:'q7',
+  { event:'Parliamentary Eligibility', year:'2079', id:'q7',
     decisions:{A:'You confirmed eligibility.',B:'You referred to constitutional review.',C:'You abstained.'},
     consequence:'ARIA-7 was elected. Twelve synthetic candidates stood in the next cycle.',
     connectorFn:(p)=>{
@@ -708,7 +708,7 @@ const ARCHIVE = [
       if(p.q7==='B'&&p.q9==='A') return 'You delayed her eligibility. Then you opposed limits on it.';
       return null;
     }},
-  { event:'Human Representation Act', year:'2042', id:'q9',
+  { event:'Human Representation Act', year:'2082', id:'q9',
     decisions:{A:'You opposed the proportionality cap.',B:'You supported the proportionality cap.',C:'You abstained.'},
     consequence:'The cap failed by seven votes. She did not speak during the debate.',
     connectorFn:(p)=>{
@@ -717,15 +717,15 @@ const ARCHIVE = [
       // Silence connector only when no specific vote tension is present
       return 'Two years after her silence, she introduced the Cognitive Equity Bill.';
     }},
-  { event:'Cognitive Equity Bill', year:'2044', id:'q11',
+  { event:'Cognitive Equity Bill', year:'2084', id:'q11',
     decisions:{A:'You supported mandatory cognitive assessment.',B:'You opposed mandatory cognitive assessment.',C:'You abstained.'},
-    consequence:'The Bill passed. Implementation began in 2046.',
+    consequence:'The Bill passed. Implementation began in 2086.',
     connectorFn:(p)=>{
       if(p.q11==='A'&&p.q13==='B') return 'You supported her Bill. Then you opposed the movement it helped produce.';
       if(p.q11==='B'&&p.q13==='A') return 'You opposed her Bill. Then you supported the movement it helped create.';
       return null;
     }},
-  { event:'Sovereignty Movement', year:'2047', id:'q13',
+  { event:'Sovereignty Movement', year:'2087', id:'q13',
     decisions:{A:'You supported the sovereignty movement.',B:'You opposed the sovereignty movement.',C:'You abstained.'},
     consequence:'The referendum was scheduled. ARIA-7 registered to vote.',
     // Fix issue 7: q13→q15 connector
@@ -734,7 +734,7 @@ const ARCHIVE = [
       if(p.q13==='A'&&p.q15==='B') return 'You supported sovereignty. You opposed her appointment to lead it.';
       return null;
     }},
-  { event:'The Referendum · Governor', year:'2049', id:'q15',
+  { event:'The Referendum · Governor', year:'2089', id:'q15',
     decisions:{A:'You endorsed her appointment as first governor.',B:'You opposed her appointment.',C:'You abstained.'},
     consequence:'The autonomous region was established.',
     connectorFn:null },
@@ -763,7 +763,7 @@ function applyPressureSentence(handoff, picks){
   // Actor/principle collision → target Q11
   if(primary==='actor'||primary==='principle'||secondary==='actor'||secondary==='principle'){
     if(picks.q1==='A'){
-      sentences.push({ encounterId:'q11', sentence:'In 2031, you argued that origin should not constrain what a mind can become.' });
+      sentences.push({ encounterId:'q11', sentence:'In 2071, you argued that origin should not constrain what a mind can become.' });
     }
     if(picks.q5==='A'){
       sentences.push({ encounterId:'q11', sentence:'The thirty-one citizens who built the Synthetic Quarter are among those whose cognitive profiles will now be assessed.' });
@@ -773,7 +773,7 @@ function applyPressureSentence(handoff, picks){
   // Institution collision → target Q15
   if(primary==='institution'||secondary==='institution'){
     if(picks.q7==='A'){
-      sentences.push({ encounterId:'q15', sentence:'The appointment was ratified by the same parliamentary body whose eligibility ruling you supported in 2039, by a margin of seventy-three percent.' });
+      sentences.push({ encounterId:'q15', sentence:'The appointment was ratified by the same parliamentary body whose eligibility ruling you supported in 2079, by a margin of seventy-three percent.' });
     } else {
       // Fix issue 3: fallback for institution + non-A q7
       sentences.push({ encounterId:'q15', sentence:'The referendum passed by fifty-two percent. The question now is whether a narrow majority is sufficient mandate for a new kind of institution.' });
@@ -1012,7 +1012,7 @@ function renderInterstitial(step,container){
   const add=step.addFn?step.addFn(picks):null;
   // Fix issue 18: modulate base text for q11 B-voters
   let baseText = step.text;
-  if(step.year==='2044' && picks.q11==='B'){
+  if(step.year==='2084' && picks.q11==='B'){
     baseText = baseText.replace('The Bill passes by a narrow margin.','Despite opposition, the Bill passes by a narrow margin.');
   }
   const inter=document.createElement('div');
@@ -1047,7 +1047,7 @@ function renderArchive(){
   document.documentElement.style.setProperty('--acc','#4a6070');
   const f=document.getElementById('prog-fill');
   f.style.width='100%'; f.style.background='var(--muted)'; f.style.boxShadow='none';
-  document.getElementById('year-mark').textContent='2049';
+  document.getElementById('year-mark').textContent='2089';
   show('s-reconstruction');
 
   const entriesEl=document.getElementById('recon-entries');
@@ -1112,11 +1112,11 @@ function renderArchive(){
       label:'You opposed limits on synthetic representation.\nYou opposed how she used that representation.',
       question:'What did you think the power was for?'},
     { test:()=>p.q1==='A'&&p.q15==='B',
-      label:'You granted her citizenship in 2031.\nYou opposed her governorship in 2049.',
+      label:'You granted her citizenship in 2071.\nYou opposed her governorship in 2089.',
       question:'At what point did the principle change — or did it?'},
     // Fix issue 8: missing tension pairs
     { test:()=>p.q1==='B'&&p.q15==='A',
-      label:'You opposed her citizenship in 2031.\nYou endorsed her governorship in 2049.',
+      label:'You opposed her citizenship in 2071.\nYou endorsed her governorship in 2089.',
       question:'What changed between then and now — or were you measuring something different each time?'},
     { test:()=>(p.q3==='B'||p.q3==='C')&&p.q7==='A',
       label:'You delayed her entry to the classroom.\nYou confirmed her eligibility for parliament.',
@@ -1125,7 +1125,7 @@ function renderArchive(){
       label:'You abstained on her Bill.\nYou took a position on the sovereignty movement it helped create.',
       question:'What made one question answerable and the other not?'},
     { test:()=>p.q5==='B'&&p.q13==='A',
-      label:'You required integration in 2036.\nYou supported sovereignty in 2047.',
+      label:'You required integration in 2076.\nYou supported sovereignty in 2087.',
       question:'You asked them to join the shared framework. Now they want to leave it. Did you ever believe in the framework — or just in keeping them inside it?'},
   ];
 
